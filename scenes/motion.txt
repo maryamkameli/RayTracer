@@ -1,0 +1,25 @@
+# Motion blur: each sphere moves by the given amount while the shutter is open
+camera_pos: 0 2 -10
+camera_fwd: 0 .12 -.99
+camera_up: 0 1 0
+camera_fov_ha: 18
+film_resolution: 960 540
+output_image: renders/motion.png
+sampling: jittered 6
+background: .08 .09 .12
+ambient_light: .25 .25 .25
+max_depth: 3
+
+material: .1 .1 .1 .55 .55 .58 .1 .1 .1 32 0 0 0 1
+sphere: 0 -100 0 100
+# still
+material: .15 .13 .05 .85 .72 .25 .3 .3 .3 48 0 0 0 1
+sphere: -2.6 .7 0 .7
+# sliding to the right
+material: .2 .03 .03 .85 .12 .1 .35 .35 .35 64 0 0 0 1
+sphere_motion: -.6 .7 0 .7  1.4 0 0
+# bouncing: moving up
+material: .03 .07 .18 .2 .45 .9 .45 .45 .45 96 0 0 0 1
+sphere_motion: 2.4 .7 .5 .7  0 1.1 0
+point_light: 20 18 16  -3 6 -5
+directional_light: .3 .3 .35  .3 -1 .5

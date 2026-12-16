@@ -1,0 +1,31 @@
+# CSG with spheres: a sphere with a bite taken out (difference)
+# and a lens where two spheres overlap (intersection)
+camera_pos: 0 2.2 -9
+camera_fwd: 0 .2 -.98
+camera_up: 0 1 0
+camera_fov_ha: 20
+film_resolution: 960 540
+output_image: renders/csg.png
+sampling: adaptive 4 .08
+background: .07 .08 .11
+ambient_light: .25 .25 .25
+max_depth: 4
+
+# floor
+material: .1 .1 .1 .55 .55 .58 .12 .12 .12 32 0 0 0 1
+sphere: 0 -100 0 100
+
+# difference: the red sphere minus a smaller sphere above and in front of it
+material: .2 .03 .03 .85 .12 .1 .35 .35 .35 64 0 0 0 1
+csg_difference: -1.7 1 0 1  -1.25 1.55 -0.75 0.75
+
+# intersection: two overlapping spheres leave a lens shape
+material: .03 .07 .18 .2 .45 .9 .45 .45 .45 96 0 0 0 1
+csg_intersection: 0.9 1.05 0 1.05  1.75 1.05 0 1.05
+
+# a plain sphere for comparison
+material: .15 .13 .05 .85 .72 .25 .3 .3 .3 48 0 0 0 1
+sphere: 2.7 .55 -1.2 .55
+
+point_light: 14 12 10  -3 5 -4
+directional_light: .25 .28 .35  .4 -1 .6

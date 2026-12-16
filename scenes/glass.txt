@@ -1,0 +1,34 @@
+# Refraction and reflection: a glass ball and a mirror ball in front of colored spheres
+camera_pos: 0 2 -10
+camera_fwd: 0 .12 -.99
+camera_up: 0 1 0
+camera_fov_ha: 18
+film_resolution: 960 540
+output_image: renders/glass.png
+sampling: adaptive 4 .08
+background: .62 .7 .82
+ambient_light: .25 .25 .25
+max_depth: 8
+
+# floor
+material: .12 .12 .12 .6 .58 .55 .05 .05 .05 16 0 0 0 1
+sphere: 0 -100 0 100
+
+# colored spheres in the back
+material: .2 .04 .04 .85 .15 .12 .2 .2 .2 32 0 0 0 1
+sphere: -2.4 .8 3 .8
+material: .05 .15 .05 .2 .75 .25 .2 .2 .2 32 0 0 0 1
+sphere: 0 .8 3.4 .8
+material: .04 .06 .2 .15 .3 .9 .2 .2 .2 32 0 0 0 1
+sphere: 2.4 .8 3 .8
+
+# glass: almost no diffuse, mostly transmissive, index of refraction 1.5
+material: 0 0 0 .02 .02 .02 .12 .12 .12 256 .9 .9 .9 1.5
+sphere: -1 .9 -.6 .9
+
+# mirror
+material: 0 0 0 .05 .05 .05 .85 .85 .85 128 0 0 0 1
+sphere: 1.35 .7 -.3 .7
+
+point_light: 30 30 30  -4 8 -6
+directional_light: .5 .5 .45  .3 -1 .5

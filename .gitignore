@@ -1,5 +1,4 @@
 .DS_Store
-build/
-.vscode/
-__pycache__/
-*.pyc
+raytracer
+raytracer_ui
+*.o

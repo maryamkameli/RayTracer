@@ -1,0 +1,27 @@
+# Depth of field: a lens of radius .18 focused 10.5 units away, on the middle sphere
+camera_pos: 0 1.6 -6
+camera_fwd: .25 .12 -.96
+camera_up: 0 1 0
+camera_fov_ha: 18
+camera_aperture: .18 10.5
+film_resolution: 960 540
+output_image: renders/dof.png
+sampling: jittered 7
+background: .62 .7 .82
+ambient_light: .25 .25 .25
+max_depth: 3
+
+material: .12 .12 .12 .6 .58 .55 .05 .05 .05 16 0 0 0 1
+sphere: 0 -100 0 100
+material: .2 .04 .04 .85 .15 .12 .3 .3 .3 48 0 0 0 1
+sphere: -.2 .5 -1.5 .5
+material: .2 .15 .04 .9 .65 .15 .3 .3 .3 48 0 0 0 1
+sphere: -1.8 .5 1.2 .5
+material: .05 .15 .05 .2 .75 .25 .3 .3 .3 48 0 0 0 1
+sphere: -3.4 .5 3.9 .5
+material: .04 .06 .2 .15 .3 .9 .3 .3 .3 48 0 0 0 1
+sphere: -5 .5 6.6 .5
+material: .12 .05 .15 .55 .25 .75 .3 .3 .3 48 0 0 0 1
+sphere: -6.6 .5 9.3 .5
+point_light: 30 30 30  2 7 -4
+directional_light: .5 .5 .45  .3 -1 .5

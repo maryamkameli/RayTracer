@@ -41,6 +41,17 @@ int maxDepth = 5;
 // float sphereRadius = 1; 
 
 std::vector<Sphere> spheres;
+struct CSG;
+std::vector<CSG> csgs;
+
+//Sampling: "uniform" n x n grid, "jittered" n x n strata with a random point in each,
+//"adaptive" 2 x 2 first and the full n x n only where those samples disagree
+std::string samplingMode = "uniform";
+int samplesPerSide = 1;
+float adaptiveThreshold = 0.1;
+
+//Depth of field: lens radius and the distance that is in focus (0 radius = pinhole)
+float lensRadius = 0, focusDistance = 1;
 vec3 ambientLight = vec3(0,0,0);
 std::vector<PointLight> pointLights;
 std::vector<DirectionalLight> directionalLights;
@@ -64,8 +75,18 @@ struct Sphere {
     vec3 center;
     float radius;
     Material material;
+    vec3 velocity;  //for motion blur: the center moves by this much while the shutter is open
     
-    Sphere(vec3 c, float r) : center(c), radius(r) {}
+    Sphere(vec3 c, float r) : center(c), radius(r), velocity(0,0,0) {}
+};
+
+//Constructive solid geometry with two spheres: a minus b, or the part inside both
+const int CSG_DIFFERENCE = 0, CSG_INTERSECTION = 1;
+struct CSG {
+    int op;
+    Sphere a, b;
+    Material material;
+    CSG(int o, Sphere sa, Sphere sb, Material m) : op(o), a(sa), b(sb), material(m) {}
 };
 
 struct PointLight {
@@ -93,6 +114,10 @@ struct SpotLight {
 void parseSceneFile(std::string fileName){
   //TODO: Override the default values with new data from the file "fileName"
   std::ifstream file(fileName);
+    if (!file) {
+        printf("Could not open scene file %s\n", fileName.c_str());
+        exit(1);
+    }
     std::string line;
     
     while (std::getline(file, line)) {
@@ -142,6 +167,30 @@ void parseSceneFile(std::string fileName){
             Sphere s(center, radius);
             s.material = currentMaterial;
             spheres.push_back(s);
+        }
+        else if (command == "sphere_motion") {  //x y z r, then how far the center moves during the exposure
+            vec3 center, velocity;
+            float radius;
+            iss >> center.x >> center.y >> center.z >> radius >> velocity.x >> velocity.y >> velocity.z;
+            Sphere s(center, radius);
+            s.material = currentMaterial;
+            s.velocity = velocity;
+            spheres.push_back(s);
+        }
+        else if (command == "csg_difference" || command == "csg_intersection") {  //two spheres: x y z r x y z r
+            vec3 ca, cb;
+            float ra, rb;
+            iss >> ca.x >> ca.y >> ca.z >> ra >> cb.x >> cb.y >> cb.z >> rb;
+            int op = command == "csg_difference" ? CSG_DIFFERENCE : CSG_INTERSECTION;
+            csgs.push_back(CSG(op, Sphere(ca, ra), Sphere(cb, rb), currentMaterial));
+        }
+        else if (command == "sampling") {  //uniform|jittered|adaptive, samples per side, [adaptive threshold]
+            iss >> samplingMode >> samplesPerSide;
+            if (!(iss >> adaptiveThreshold)) adaptiveThreshold = 0.1;
+            if (samplesPerSide < 1) samplesPerSide = 1;
+        }
+        else if (command == "camera_aperture") {  //lens radius, focus distance
+            iss >> lensRadius >> focusDistance;
         }
         else if (command == "ambient_light") {
             iss >> ambientLight.x >> ambientLight.y >> ambientLight.z;
